@@ -1,6 +1,6 @@
 import { fetchProducts } from '@/lib/api';
+import { SITE_URL } from '@/lib/site';
 
-const SITE_URL = 'https://locmaisba.com.br';
 
 export default async function sitemap() {
   const products = await fetchProducts();

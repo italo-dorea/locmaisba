@@ -31,12 +31,14 @@ export const WhatsAppButton = () => {
         }
       ]
     }} trigger={['click']} placement="topRight">
-      <div
-        className="fixed bottom-6 right-6 z-50 flex items-center gap-2 bg-[#25D366] text-white rounded-full py-3 px-5 shadow-lg hover:shadow-xl hover:bg-[#128C7E] transition-all cursor-pointer group"
+      <button
+        type="button"
+        aria-label="Cotação rápida pelo WhatsApp"
+        className="fixed bottom-6 right-6 z-50 flex items-center gap-2 bg-[#25D366] text-gray-900 rounded-full py-3 px-5 shadow-lg hover:shadow-xl hover:bg-[#1ebd5a] transition-all cursor-pointer group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900"
       >
         <WhatsAppOutlined className="text-3xl sm:text-2xl" />
         <span className="font-bold text-sm hidden sm:block">Cotação Rápida</span>
-      </div>
+      </button>
     </Dropdown>
   );
 };

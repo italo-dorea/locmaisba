@@ -219,7 +219,7 @@ function ContactContent() {
                   htmlType="submit"
                   size="large"
                   icon={<SendOutlined />}
-                  className="bg-locmaisYellow hover:!bg-[#e5a50c] border-none font-bold text-white px-8"
+                  className="bg-locmaisYellow hover:!bg-[#e5a50c] border-none font-bold !text-gray-900 px-8"
                 >
                   Enviar Mensagem
                 </Button>

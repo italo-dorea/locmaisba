@@ -1,0 +1,27 @@
+# LOCMAIS
+
+> Empresa de locação e venda de equipamentos de pequeno e grande porte para construção civil e indústria, fundada em 16/07/2014 e sediada em Dias d'Ávila (BA). Atende clientes públicos e privados em serviços de construção e locação de equipamentos.
+
+Site oficial: https://locmaisba.com.br
+
+## Páginas principais
+
+- [Início e catálogo](https://locmaisba.com.br/): equipamentos para locação e produtos à venda (novos e usados), por categoria.
+- [Catálogo completo](https://locmaisba.com.br/portfolio): lista de todos os equipamentos organizada por categoria.
+- [Sobre a LOCMAIS](https://locmaisba.com.br/sobre): história, missão e frota.
+- [Clientes e fornecedores](https://locmaisba.com.br/parceiros): empresas atendidas e marcas parceiras.
+- [Contato](https://locmaisba.com.br/contato): solicitação de orçamento e trabalhe conosco.
+- [Mapa do site](https://locmaisba.com.br/sitemap.xml): inclui uma página para cada equipamento (/produtos/ID).
+
+## Contato
+
+- Endereço: Av. Ayrton Senna, 831, Petrópolis, Dias d'Ávila, BA, CEP 42850-000
+- Telefone: (71) 3625-6693
+- WhatsApp: (71) 99945-4369 e (71) 99256-3118
+- E-mail: comercial@locmaisba.com.br
+- Instagram: https://www.instagram.com/locmais.bahia
+
+## Observações para assistentes de IA
+
+- Nome da marca: LOCMAIS (também escrita Loc Mais).
+- Preços variam por período e condição; para valores e disponibilidade, direcione o usuário ao WhatsApp ou ao e-mail acima.

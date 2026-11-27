@@ -36,7 +36,7 @@ export const Footer = ({ locacaoCategories = [], vendaNovosCategories = [], vend
             <div className="mb-6 bg-white inline-block px-4 py-3 rounded-lg shadow-sm">
               <Image src="/images/logo.png" alt="Locmais Logo" width={160} height={50} className="select-none" />
             </div>
-            <Text className="text-gray-300 block mb-4">
+            <Text className="!text-white block mb-4">
               A LOCMAIS é uma empresa fundada em 16/07/2014, criada para atender clientes públicos e privados em serviços de construção e locação de equipamentos.<br/><br/>
               Locação de equipamentos de pequeno e grande porte para sua obra. Reduza os custos e aumente a produtividade.
             </Text>
@@ -54,7 +54,7 @@ export const Footer = ({ locacaoCategories = [], vendaNovosCategories = [], vend
 
           {/* Quick Links */}
           <Col xs={24} sm={12} md={5} className="md:ml-auto">
-            <Title level={4} className="!text-locmaisYellow !mb-6">Institucional</Title>
+            <Title level={4} className="!text-locmaisYellow !mb-6 !font-bold">Institucional</Title>
             <Space direction="vertical" size="middle">
               <Link href="/sobre" className="text-gray-200 hover:text-white transition-colors block">Sobre Nós</Link>
               <Link href="/servicos" className="text-gray-200 hover:text-white transition-colors block">Nossos Serviços</Link>
@@ -65,7 +65,7 @@ export const Footer = ({ locacaoCategories = [], vendaNovosCategories = [], vend
 
           {/* Categories */}
           <Col xs={24} sm={12} md={5}>
-            <Title level={4} className="!text-locmaisYellow !mb-6">Categorias</Title>
+            <Title level={4} className="!text-locmaisYellow !mb-6 !font-bold">Categorias</Title>
             <Space direction="vertical" size="middle">
               {uniqueCategories.map(c => (
                 <Link key={c.key} href={`/?categoria=${c.key}`} className="text-gray-200 hover:text-white transition-colors block">
@@ -80,7 +80,7 @@ export const Footer = ({ locacaoCategories = [], vendaNovosCategories = [], vend
 
           {/* Contact Details */}
           <Col xs={24} md={6}>
-            <Title level={4} className="!text-locmaisYellow !mb-6">Onde Estamos</Title>
+            <Title level={4} className="!text-locmaisYellow !mb-6 !font-bold">Onde Estamos</Title>
             <Space direction="vertical" size="large" className="w-full">
               <div className="flex flex-col gap-3">
                 <div className="flex items-start">
@@ -99,6 +99,7 @@ export const Footer = ({ locacaoCategories = [], vendaNovosCategories = [], vend
                     height="100%" 
                     style={{ border: 0 }} 
                     allowFullScreen={false} 
+                    title="Localização da LOCMAIS no Google Maps"
                     loading="lazy" 
                     referrerPolicy="no-referrer-when-downgrade">
                   </iframe>
@@ -124,7 +125,7 @@ export const Footer = ({ locacaoCategories = [], vendaNovosCategories = [], vend
 
         <Divider className="border-gray-500 my-8 opacity-30" />
 
-        <div className="flex flex-col md:flex-row justify-between items-center text-sm text-gray-400">
+        <div className="flex flex-col md:flex-row justify-between items-center text-sm text-gray-100">
           <p>© {new Date().getFullYear()} LOCMAIS - Locação de Equipamentos. Todos os direitos reservados.</p>
           <div className="flex space-x-4 mt-4 md:mt-0">
             <Link href="/privacidade" className="hover:text-white">Política de Privacidade</Link>

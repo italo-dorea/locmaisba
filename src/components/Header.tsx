@@ -159,20 +159,20 @@ export const Header = ({
       <div className="w-full flex flex-col">
         {/* Topbar: Contatos */}
         <div className="flex justify-between items-center py-1 px-4 md:px-8 lg:px-12 text-xs bg-gray-50 text-gray-600 border-b border-gray-200">
-          <Space className="w-full max-w-7xl mx-auto flex justify-between">
-            <Space>
+          <div className="w-full max-w-7xl mx-auto flex justify-between items-center gap-4">
+            <div className="flex items-center gap-2">
               <span className="hidden md:flex items-center gap-1"><PhoneOutlined /> (71) 3625-6693 | (71) 99945-4369 | (71) 99256-3118</span>
               <span className="flex items-center gap-1"><MailOutlined /> comercial@locmaisba.com.br</span>
-            </Space>
-            <Space>
+            </div>
+            <div className="flex items-center gap-2">
               <Link href="/sobre" className="hover:opacity-75 transition-opacity flex items-center gap-1">
                 <span>Sobre a</span>
                 <Image src="/images/logo.png" alt="LOCMAIS" width={72} height={22} className="select-none" />
               </Link>
               <span className="hidden md:inline">|</span>
               <Link href="/contato" className="hidden md:inline hover:text-locmaisTeal transition-colors">Fale Conosco</Link>
-            </Space>
-          </Space>
+            </div>
+          </div>
         </div>
 
         {/* Main Header: Logo + Busca + CTA */}
@@ -213,7 +213,7 @@ export const Header = ({
 
             <Space>
               <Link href="https://wa.me/5571999454369?text=Olá,%20gostaria%20de%20solicitar%20um%20orçamento!" target="_blank" rel="noopener noreferrer">
-                <Button type="primary" size="large" className="font-semibold bg-locmaisYellow hover:!bg-[#e5a50c] border-none text-white shadow-md">
+                <Button type="primary" size="large" className="font-semibold bg-locmaisYellow hover:!bg-[#e5a50c] border-none !text-gray-900 shadow-md">
                   Solicitar Orçamento
                 </Button>
               </Link>
@@ -226,14 +226,14 @@ export const Header = ({
           <div className="flex gap-8 items-center w-full max-w-7xl mx-auto justify-between">
             <div className="flex gap-8 items-center">
               <Dropdown menu={{ items: categoryItems }} placement="bottomLeft">
-                <a onClick={(e) => e.preventDefault()} className="hover:text-locmaisTeal text-gray-800 cursor-pointer flex items-center gap-1 transition-colors">
+                <button type="button" className="hover:text-locmaisTeal text-gray-800 cursor-pointer flex items-center gap-1 transition-colors">
                   Equipamentos para Locação <DownOutlined className="text-[10px]" />
-                </a>
+                </button>
               </Dropdown>
               <Dropdown menu={{ items: vendaItems }} placement="bottomLeft">
-                <a onClick={(e) => e.preventDefault()} className="hover:text-locmaisTeal text-gray-800 cursor-pointer flex items-center gap-1 transition-colors">
+                <button type="button" className="hover:text-locmaisTeal text-gray-800 cursor-pointer flex items-center gap-1 transition-colors">
                   Produtos à Venda <DownOutlined className="text-[10px]" />
-                </a>
+                </button>
               </Dropdown>
             </div>
             <div className="flex gap-8 items-center">
@@ -242,9 +242,9 @@ export const Header = ({
                 { key: 'clientes', label: <Link href="/parceiros?aba=clientes" className="hover:text-locmaisTeal">Clientes</Link> },
                 { key: 'fornecedores', label: <Link href="/parceiros?aba=fornecedores" className="hover:text-locmaisTeal">Fornecedores</Link> }
               ] }} placement="bottomLeft">
-                <a onClick={(e) => e.preventDefault()} className="hover:text-locmaisTeal text-gray-800 transition-colors flex items-center gap-1 cursor-pointer">
+                <button type="button" className="hover:text-locmaisTeal text-gray-800 transition-colors flex items-center gap-1 cursor-pointer">
                   Parceiros <DownOutlined className="text-[10px] text-locmaisTeal" />
-                </a>
+                </button>
               </Dropdown>
               <Link href="/contato?assunto=trabalhe-conosco" className="hover:text-locmaisTeal text-gray-800 transition-colors flex items-center gap-1">Trabalhe Conosco <ArrowRightOutlined className="text-[10px] text-locmaisTeal" /></Link>
               <Link href="/contato" className="hover:text-locmaisTeal text-gray-800 transition-colors flex items-center gap-1">Fale Conosco <ArrowRightOutlined className="text-[10px] text-locmaisTeal" /></Link>

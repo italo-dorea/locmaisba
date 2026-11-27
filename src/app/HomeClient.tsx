@@ -1,7 +1,7 @@
 'use client';
 
-import React, { useState } from 'react';
-import { Typography, Card, Col, Row, Button, Tag, Empty, Collapse } from 'antd';
+import React, { Suspense, useEffect, useState } from 'react';
+import { Typography, Card, Button, Tag, Empty, Collapse } from 'antd';
 import { ArrowRightOutlined, DownOutlined, UpOutlined } from '@ant-design/icons';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
@@ -24,15 +24,19 @@ const isVenda = (p: Product) => {
 };
 
 // Card de produto reutilizável
-function ProductCard({ product }: { product: Product }) {
+function ProductCard({ product, headingLevel = 4 }: { product: Product; headingLevel?: 3 | 4 }) {
   return (
-    <Link href={`/produtos/${product.id}`}>
+    <Link href={`/produtos/${product.id}`} className="block h-full">
       <Card
         hoverable
         cover={
           <div className="h-48 bg-gray-100 flex items-center justify-center overflow-hidden">
             <img
               alt={product.name}
+              loading="lazy"
+              decoding="async"
+              width={400}
+              height={192}
               src={product.imageUrl}
               className="object-contain p-2 h-full w-full transition-transform duration-300 hover:scale-105"
               onError={(e) => { e.currentTarget.src = FALLBACK_IMG; }}
@@ -45,7 +49,7 @@ function ProductCard({ product }: { product: Product }) {
         <Tag color="cyan" className="w-fit mb-2 !border-none !bg-teal-50 !text-locmaisTeal font-semibold">
           {product.brand}
         </Tag>
-        <Title level={5} className="!mb-2 !text-gray-800 line-clamp-2">{product.name}</Title>
+        <Title level={headingLevel} className="!mb-2 !text-gray-800 line-clamp-2 !text-base !leading-snug">{product.name}</Title>
         <Paragraph
           className="text-gray-500 text-sm flex-1 line-clamp-3 mb-4"
           style={{ textAlign: 'justify' }}
@@ -72,13 +76,13 @@ function ProductGrid({ products }: { products: Product[] }) {
 
   return (
     <div>
-      <Row gutter={[24, 32]}>
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-8">
         {displayedProducts.map(product => (
-          <Col xs={24} sm={12} md={8} lg={8} key={product.id}>
+          <div key={product.id}>
             <ProductCard product={product} />
-          </Col>
+          </div>
         ))}
-      </Row>
+      </div>
 
       {hasMore && (
         <div className="text-center mt-8">
@@ -122,15 +126,40 @@ function AccordionLabel({
   );
 }
 
-export default function HomeClient({
-  initialProducts,
-  initialCategories,
-}: {
+type HomeProps = {
   initialProducts: Product[];
   initialCategories: Category[];
-}) {
+};
+
+// Lê ?categoria= apenas no cliente, por um componente que não renderiza nada.
+// Assim a home (hero e catálogo) é renderizada por inteiro no HTML estático,
+// sem depender do JavaScript e sem trocar de layout na hidratação.
+function CategoryParamSync({ onChange }: { onChange: (value: string | null) => void }) {
   const searchParams = useSearchParams();
-  const categoriaParam = searchParams.get('categoria');
+  const value = searchParams.get('categoria');
+  useEffect(() => {
+    onChange(value);
+  }, [value, onChange]);
+  return null;
+}
+
+export default function HomeClient(props: HomeProps) {
+  const [categoriaParam, setCategoriaParam] = useState<string | null>(null);
+  return (
+    <>
+      <Suspense fallback={null}>
+        <CategoryParamSync onChange={setCategoriaParam} />
+      </Suspense>
+      <HomeView {...props} categoriaParam={categoriaParam} />
+    </>
+  );
+}
+
+function HomeView({
+  initialProducts,
+  initialCategories,
+  categoriaParam,
+}: HomeProps & { categoriaParam: string | null }) {
 
   const selectedCategory = initialCategories.find(c => c.id === categoriaParam);
 
@@ -190,14 +219,20 @@ export default function HomeClient({
     <div className="flex flex-col w-full pb-16">
       {/* Banner Hero (somente sem filtro ativo) */}
       {!categoriaParam && (
-        <div
-          className="w-full text-white relative overflow-hidden"
-          style={{
-            backgroundImage: `url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1600&q=80')`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center 40%',
-          }}
-        >
+        <div className="w-full text-white relative overflow-hidden bg-gray-800">
+          {/* Imagem do hero como <img> (e não CSS background): descoberta cedo, prioridade alta e versões menores no mobile */}
+          <img
+            src="/images/hero-obra-md.webp"
+            srcSet="/images/hero-obra-sm.webp 640w, /images/hero-obra-md.webp 1200w, /images/hero-obra.webp 1800w"
+            sizes="100vw"
+            alt=""
+            width={1200}
+            height={800}
+            fetchPriority="high"
+            decoding="async"
+            className="absolute inset-0 h-full w-full object-cover"
+            style={{ objectPosition: 'center 40%' }}
+          />
           {/* overlay teal */}
           <div className="absolute inset-0 bg-black/55" />
 
@@ -214,7 +249,7 @@ export default function HomeClient({
                 <Button
                   type="primary"
                   size="large"
-                  className="bg-locmaisYellow hover:!bg-[#e5a50c] border-none font-bold text-white px-8 h-12 text-lg shadow-lg"
+                  className="bg-locmaisYellow hover:!bg-[#e5a50c] border-none font-bold !text-gray-900 px-8 h-12 text-lg shadow-lg"
                 >
                   Ver Catálogo Completo
                 </Button>
@@ -233,22 +268,22 @@ export default function HomeClient({
             <Title level={2} className="text-center !mb-10 text-locmaisTeal !font-bold">
               Explore por Categoria
             </Title>
-            <Row gutter={[24, 24]} justify="center">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
               {initialCategories.map(cat => (
-                <Col xs={12} sm={8} md={6} lg={4} key={cat.id}>
-                  <Link href={`/?categoria=${cat.id}`}>
+                <div key={cat.id}>
+                  <Link href={`/?categoria=${cat.id}`} className="block h-full">
                     <Card
                       hoverable
                       className="text-center h-full border-gray-200 hover:border-locmaisTeal transition-all shadow-sm hover:shadow-md flex items-center justify-center p-4 min-h-[100px]"
                     >
-                      <Title level={5} className="!mb-0 text-gray-800 leading-tight" style={{ wordBreak: 'normal', overflowWrap: 'break-word', hyphens: 'none' }}>
+                      <Title level={3} className="!mb-0 text-gray-800 leading-tight !text-base" style={{ wordBreak: 'normal', overflowWrap: 'break-word', hyphens: 'none' }}>
                         {cat.name}
                       </Title>
                     </Card>
                   </Link>
-                </Col>
+                </div>
               ))}
-            </Row>
+            </div>
           </div>
         )}
 
@@ -270,13 +305,13 @@ export default function HomeClient({
             </div>
 
             {filteredByCategory.length > 0 ? (
-              <Row gutter={[24, 32]}>
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-8">
                 {filteredByCategory.map(product => (
-                  <Col xs={24} sm={12} md={8} lg={6} key={product.id}>
-                    <ProductCard product={product} />
-                  </Col>
+                  <div key={product.id}>
+                    <ProductCard product={product} headingLevel={3} />
+                  </div>
                 ))}
-              </Row>
+              </div>
             ) : (
               <div className="py-20 flex justify-center w-full">
                 <Empty description="Nenhum produto encontrado nesta categoria." />

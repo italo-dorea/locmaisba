@@ -5,7 +5,7 @@ const nextConfig = {
   },
   transpilePackages: ['antd', '@ant-design/icons', 'rc-util', 'rc-pagination', 'rc-picker', 'rc-tree', 'rc-table', 'classnames'],
   experimental: {
-    optimizePackageImports: ['']
+    optimizePackageImports: ['antd', '@ant-design/icons']
   },
   webpack: (config) => {
     config.module.rules.push({

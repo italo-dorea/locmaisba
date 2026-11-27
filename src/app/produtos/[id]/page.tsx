@@ -1,9 +1,9 @@
 import { Metadata } from 'next';
+import { SITE_URL } from '@/lib/site';
 import { fetchProducts, getProductById } from '@/lib/api';
 import { ProductClient } from './ProductClient';
 import Link from 'next/link';
 
-const SITE_URL = 'https://locmaisba.com.br'; // ajuste para o domínio real
 
 // ─── Gera HTML estático para cada produto ─────────────────────────────────
 export async function generateStaticParams() {
@@ -50,7 +50,7 @@ export async function generateMetadata(
     : `${SITE_URL}${product.imageUrl}`;
 
   return {
-    title,
+    title: { absolute: title },
     description,
     keywords: keywordsArray,
     openGraph: {
@@ -95,25 +95,27 @@ export default async function ProductPage({ params }: { params: { id: string } }
     '@type': 'Product',
     name: product.name,
     description: product.shortDescription || product.fullDescription,
-    image: product.imageUrl,
+    image: product.imageUrl.startsWith('http') ? product.imageUrl : `${SITE_URL}${product.imageUrl}`,
     brand: {
       '@type': 'Brand',
       name: product.brand || 'LOCMAIS',
     },
     category: product.categoryName,
-    offers: {
-      '@type': 'Offer',
-      priceCurrency: 'BRL',
-      price: product.price ? product.price.replace(/\./g, '').replace(',', '.') : '0',
-      priceValidUntil: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
-      availability: 'https://schema.org/InStock',
-      url: `${SITE_URL}/produtos/${product.id}`,
-      seller: {
-        '@type': 'Organization',
-        name: 'LOCMAIS',
-        url: SITE_URL,
+    ...(product.price && {
+      offers: {
+        '@type': 'Offer',
+        priceCurrency: 'BRL',
+        price: product.price.replace(/\./g, '').replace(',', '.'),
+        priceValidUntil: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+        availability: 'https://schema.org/InStock',
+        url: `${SITE_URL}/produtos/${product.id}`,
+        seller: {
+          '@type': 'Organization',
+          name: 'LOCMAIS',
+          url: SITE_URL,
+        },
       },
-    },
+    }),
     ...(product.condition && {
       itemCondition:
         product.condition === 'Novo'

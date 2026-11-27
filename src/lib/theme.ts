@@ -17,6 +17,7 @@ export const locmaisTheme: ThemeConfig = {
       colorPrimary: '#f7b718', // Yellow for primary buttons, better contrast 
       colorPrimaryHover: '#e5a50c',
       colorPrimaryActive: '#cf940a',
+      primaryColor: '#1f2937', // texto escuro sobre o amarelo (contraste AA)
     }
   }
 };
