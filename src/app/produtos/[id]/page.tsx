@@ -20,13 +20,13 @@ export async function generateMetadata(
 
   if (!product) {
     return {
-      title: 'Produto não encontrado | LOCMAIS',
+      title: 'Produto não encontrado | Locmais',
       description: 'O produto que você procura não está disponível.',
     };
   }
 
   // Título: Nome do produto + categoria + marca
-  const title = `${product.name} | ${product.categoryName} | LOCMAIS`;
+  const title = `${product.name} | ${product.categoryName} | Locmais`;
 
   // Descrição enriquecida para os snippets do Google
   const description = product.shortDescription

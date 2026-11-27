@@ -3,7 +3,7 @@ import { PortfolioClient } from './PortfolioClient';
 import { pageMeta } from '@/lib/site';
 
 export const metadata = pageMeta({
-  title: 'Catálogo de Equipamentos',
+  title: 'Catálogo de equipamentos',
   description: 'Catálogo completo de equipamentos para locação e venda da LOCMAIS, organizado por categoria.',
   path: '/portfolio',
 });

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/site';
 
 export const metadata: Metadata = pageMeta({
-  title: 'Termos de Uso e Privacidade',
+  title: 'Termos de uso e privacidade',
   description: 'Política de privacidade e termos de uso do site da LOCMAIS.',
   path: '/termos',
 });

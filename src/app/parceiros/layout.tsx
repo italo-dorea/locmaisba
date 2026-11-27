@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/site';
 
 export const metadata: Metadata = pageMeta({
-  title: 'Clientes e Fornecedores',
+  title: 'Clientes e fornecedores',
   description: 'Empresas que confiam na LOCMAIS e as marcas de equipamentos que trabalham ao nosso lado.',
   path: '/parceiros',
 });

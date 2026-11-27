@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 
 export const SITE_URL = 'https://locmaisba.com.br';
-export const SITE_NAME = 'LOCMAIS';
+export const SITE_NAME = 'Locmais';
 export const DEFAULT_OG_IMAGE = {
   url: '/og-image.jpg',
   width: 1200,
   height: 630,
-  alt: 'LOCMAIS - Locação de Equipamentos',
+  alt: 'Locmais - Locação de equipamentos',
 };
 
 interface PageMetaInput {
