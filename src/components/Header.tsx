@@ -226,12 +226,12 @@ export const Header = ({
           <div className="flex gap-8 items-center w-full max-w-7xl mx-auto justify-between">
             <div className="flex gap-8 items-center">
               <Dropdown menu={{ items: categoryItems }} placement="bottomLeft">
-                <button type="button" className="hover:text-locmaisTeal text-gray-800 cursor-pointer flex items-center gap-1 transition-colors">
+                <button type="button" className="uppercase text-[11px] font-bold hover:text-locmaisTeal text-gray-800 cursor-pointer flex items-center gap-1 transition-colors">
                   Equipamentos para Locação <DownOutlined className="text-[10px]" />
                 </button>
               </Dropdown>
               <Dropdown menu={{ items: vendaItems }} placement="bottomLeft">
-                <button type="button" className="hover:text-locmaisTeal text-gray-800 cursor-pointer flex items-center gap-1 transition-colors">
+                <button type="button" className="uppercase text-[11px] font-bold hover:text-locmaisTeal text-gray-800 cursor-pointer flex items-center gap-1 transition-colors">
                   Produtos à Venda <DownOutlined className="text-[10px]" />
                 </button>
               </Dropdown>
@@ -242,7 +242,7 @@ export const Header = ({
                 { key: 'clientes', label: <Link href="/parceiros?aba=clientes" className="hover:text-locmaisTeal">Clientes</Link> },
                 { key: 'fornecedores', label: <Link href="/parceiros?aba=fornecedores" className="hover:text-locmaisTeal">Fornecedores</Link> }
               ] }} placement="bottomLeft">
-                <button type="button" className="hover:text-locmaisTeal text-gray-800 transition-colors flex items-center gap-1 cursor-pointer">
+                <button type="button" className="uppercase text-[11px] font-bold hover:text-locmaisTeal text-gray-800 transition-colors flex items-center gap-1 cursor-pointer">
                   Parceiros <DownOutlined className="text-[10px] text-locmaisTeal" />
                 </button>
               </Dropdown>
